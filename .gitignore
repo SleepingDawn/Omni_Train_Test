@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.lunatp_ready
+# intermediate checkpoints: keep only the final checkpoint_<epoch>.pth and checkpoint_best.pth
+checkpoint_0.pth
+checkpoint_*_*.pth
+*.lmdb
+*.lmdb-lock

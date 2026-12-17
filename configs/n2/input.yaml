@@ -1,0 +1,73 @@
+# train_test: fine-tune of the pretrained SevenNet-l3i5 (sevenn/pretrained_potentials/SevenNet_l3i5, MPtrj, v0.9.2)
+# Model section = the checkpoint's config (same as sevenn/presets/sevennet-l3i5.yaml) + LunaTP.
+# shift, scale, conv_denominator and chemical species are taken from the checkpoint (processing_continue_v2).
+# Multi-GPU runs (n1 = 1 node x 4, n2 = 2 x 4, n4 = 4 x 4 GH200): MPtrj (dataset.py), 1 epoch,
+# validation + checkpoint every 10 %. batch_size is per GPU: global batch = 32 x GPUs (128 / 256 / 512);
+# l3i5 itself was trained with 32 x 32 GPUs = 1024.
+model:
+  chemical_species: auto
+  cutoff: 5.0
+  channel: 128
+  is_parity: false
+  lmax: 3
+  num_convolution_layer: 5
+  irreps_manual: [128x0e, 128x0e+64x1e+32x2e+32x3e, 128x0e+64x1e+32x2e+32x3e, 128x0e+64x1e+32x2e+32x3e,
+    128x0e+64x1e+32x2e+32x3e, 128x0e]
+  weight_nn_hidden_neurons: [64, 64]
+  radial_basis: {radial_basis_name: bessel, bessel_basis_num: 8}
+  cutoff_function: {cutoff_function_name: poly_cut, poly_cut_p_value: 6}
+  act_radial: silu
+  act_gate: {e: silu, o: tanh}
+  act_scalar: {e: silu, o: tanh}
+  self_connection_type: linear
+  interaction_type: nequip
+  use_bias_in_linear: false
+  readout_as_fcn: false
+  train_shift_scale: false
+  train_denominator: false
+  use_lunatp: true
+
+train:
+  random_seed: 1
+  train_shuffle: true
+  is_train_stress: true
+  epoch: 1
+  train_by_batch: true
+  use_modality: false
+  per_epoch: 0.1
+  loss: Huber          # l3i5's own loss
+  loss_param: {delta: 0.01}
+  force_loss_weight: 1.0
+  stress_loss_weight: 0.01
+  optimizer: adam
+  optim_param: {lr: 0.0001}   # fine-tune: 1/100 of the l3i5 start lr, constant
+  scheduler: linearlr
+  scheduler_param: {start_factor: 1.0, end_factor: 1.0, total_iters: 1}
+  error_record:
+  - [Energy, MAE]
+  - [Force, MAE]
+  - [Stress, MAE]
+  - [Energy, Loss]
+  - [Force, Loss]
+  - [Stress, Loss]
+  - [TotalLoss, None]
+  best_metric: TotalLoss
+  continue:
+    checkpoint: '/home01/e1448a25/workdir/omni2/SevenNet_dev/sevenn/pretrained_potentials/SevenNet_l3i5/checkpoint_l3i5.pth'
+    reset_optimizer: true
+    reset_scheduler: true
+    reset_epoch: true
+    reset_data_progress: true
+
+data:
+  batch_size: 32       # per GPU (l3i5: 32 per GPU)
+  shift: 0.0           # overwritten by the checkpoint
+  scale: 1.0           # overwritten by the checkpoint
+  dataset_type: custom
+  load_trainset_path: ./dataset.py
+  loader_kwargs:
+    num_workers: 4
+    pin_memory: true
+    persistent_workers: true
+  valid_loader_kwargs:
+    persistent_workers: false

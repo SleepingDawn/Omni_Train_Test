@@ -1,0 +1,3 @@
+epoch,batch,lr,trainset_Energy_MAE,trainset_Force_MAE,trainset_Stress_MAE,trainset_Energy_Loss,trainset_Force_Loss,trainset_Stress_Loss,trainset_TotalLoss,mptrj_validset_Energy_MAE,mptrj_validset_Force_MAE,mptrj_validset_Stress_MAE,mptrj_validset_Energy_Loss,mptrj_validset_Force_Loss,mptrj_validset_Stress_Loss,mptrj_validset_TotalLoss
+1,32,0.000100,0.010060,0.035333,2.642851,0.000073,0.000318,0.026391,0.000654,0.005829,0.024377,1.429270,0.000029,0.000205,0.014257,0.000376
+1,63,0.000100,0.012649,0.036586,2.689214,0.000100,0.000333,0.027075,0.000703,0.006296,0.023788,1.432992,0.000031,0.000207,0.014294,0.000381

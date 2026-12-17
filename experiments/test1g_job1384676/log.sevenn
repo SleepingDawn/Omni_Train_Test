@@ -1,0 +1,179 @@
+SevenNet: Scalable EquiVariance-Enabled Neural Network
+version 0.13.0, Wed Dec 16 13:00:04 2026
+
+                ****
+              ********                                   .
+              *//////,  ..                               .            ,*.
+               ,,***.         ..                        ,          ********.                                  ./,
+             .      .                ..   /////.       .,       . */////////                               /////////.
+        .&@&/        .                  .(((((((..     /           *//////*.  ...                         *((((((((((.
+     @@@@@@@@@@*    @@@@@@@@@@  @@@@@    *((@@@@@     (     %@@@@@@@@@@  .@@@@@@     ..@@@@.   @@@@@@*    .(@@@@@(((*
+    @@@@@.          @@@@         @@@@@ .   @@@@@      #     %@@@@         @@@@@@@@     @@@@(,  @@@@@@@@.    @@@@@(*.
+    %@@@@@@@&       @@@@@@@@@@    @@@@@   @@@@@      #  ., .%@@@@@@@@@    @@@@@@@@@@   @@@@,   @@@@@@@@@@   @@@@@
+    ,(%@@@@@@@@@    @@@@@@@@@@     @@@@@ @@@@&       (//////%@@@@@@@@@    @@@@  @@@@@@ @@@@  . @@@@@  @@@@@.@@@@@
+        .   @@@@@   @@@@ .       .  @@@@@@@@%   . . ( .////,%@@@@         @@@@    @@@@@@@@@    @@@@@    @@@@@@@@@
+    (@@@@@@@@@@@    @@@@@@@@@@**.    @@@@@@*       *.      .%@@@@@@@@@@   @@@@    . @@@@@@@    @@@@@     .@@@@@@@
+     @@@@@@@@@.     @@@@@@@@@@///,    @@@@.      . /        %@@@@@@@@@@   @@@@***,    @@@@@    @@@@@        @@@@@
+           .           //////////*.               /           .            .*******...             . ,.
+          .&&&&&...     ,//////*.       ...////.  /            ,*/.     .   ,////,               .,/////
+          &@@@@@@                         ,(/((, *           ,((((((.                              .***.
+           ,/@(,                            ..   *            ,((((*
+                                                ,
+                                               .
+Distributed training enabled, total world size is 1
+successfully read yaml config!
+
+from model configuration
+chemical_species    : auto
+_number_of_species  : auto
+_type_map           : auto
+cutoff              : 5.0
+channel             : 128
+irreps_manual       : ['128x0e', '128x0e+64x1e+32x2e+32x3e', '128x0e+64x1e+32x2e+32x3e', '128x0e+64x1e+32x2e+32x3e', \
+                       '128x0e+64x1e+32x2e+32x3e', '128x0e']
+drop_unused_tp_irreps: False
+lmax                : 3
+lmax_edge           : -1
+lmax_node           : -1
+is_parity           : False
+num_convolution_layer: 5
+radial_basis        : {'radial_basis_name': 'bessel', 'bessel_basis_num': 8}
+cutoff_function     : {'cutoff_function_name': 'poly_cut', 'poly_cut_p_value': 6}
+act_radial          : silu
+act_scalar          : {'e': 'silu', 'o': 'tanh'}
+act_gate            : {'e': 'silu', 'o': 'tanh'}
+weight_nn_hidden_neurons: [64, 64]
+conv_denominator    : avg_num_neigh
+train_denominator   : False
+train_shift_scale   : False
+train_shift         : False
+train_scale         : False
+train_shift_modals  : None
+use_bias_in_linear  : False
+use_modal_node_embedding: False
+use_modal_self_inter_intro: False
+use_modal_self_inter_outro: False
+use_modal_output_block: False
+readout_as_fcn      : False
+readout_fcn_hidden_neurons: [30, 30]
+readout_fcn_activation: relu
+self_connection_type: linear
+interaction_type    : nequip
+architecture        : sevennet
+use_ffn             : True
+ffn_hidden_scale    : 2
+norm_eps            : 1e-05
+ffn_type            : gate
+ffn_s2_channels     : None
+use_final_norm      : False
+radial_pair_embedding: False
+readout_activation  : None
+edge_gate           : None
+_normalize_sph      : True
+use_flash_tp        : False
+cuequivariance_config: {}
+use_oeq             : False
+use_lunatp          : True
+
+from train configuration
+device              : cuda
+random_seed         : 1
+epoch               : 1
+loss                : Huber
+loss_param          : {'delta': 0.01}
+optimizer           : adam
+optim_param         : {'lr': 0.0001}
+scheduler           : linearlr
+scheduler_param     : {'start_factor': 1.0, 'end_factor': 1.0, 'total_iters': 1}
+energy_loss_weight  : 1.0
+force_loss_weight   : 1.0
+stress_loss_weight  : 0.01
+grad_clip           : None
+regularization_param: {}
+per_epoch           : 0.5
+train_by_batch      : True
+continue            : \
+                       {'checkpoint': '/home01/e1448a25/workdir/omni2/SevenNet_dev/sevenn/pretrained_potentials/SevenNet_l3i5/checkpoint_l3i5.pth', \
+                       'reset_optimizer': True, 'reset_scheduler': True, 'reset_epoch': True, \
+                       'reset_data_progress': True, 'use_statistic_values_of_checkpoint': True, \
+                       'use_statistic_values_for_cp_modal_only': True}
+csv_log             : log.csv
+num_workers         : 0
+is_train_stress     : True
+train_shuffle       : True
+error_record        : [['Energy', 'MAE'], ['Force', 'MAE'], ['Stress', 'MAE'], ['Energy', 'Loss'], ['Force', 'Loss'], ['Stress', 'Loss'], \
+                       ['TotalLoss', 'None']]
+best_metric         : TotalLoss
+use_weight          : False
+use_modality        : False
+is_ddp              : True
+ddp_backend         : nccl
+local_rank          : 0
+rank                : 0
+world_size          : 1
+
+from data configuration
+load_trainset_path  : ['./dataset.py']
+dtype               : single
+data_format         : ase
+data_format_args    : {}
+save_dataset_path   : False
+save_by_label       : False
+save_by_train_valid : False
+data_divide_ratio   : 0.0
+batch_size          : 32
+preprocess_num_cores: 1
+compute_statistics  : True
+dataset_type        : custom
+use_modal_wise_shift: False
+use_modal_wise_scale: False
+shift               : 0.0
+scale               : 1.0
+rehearsal           : False
+mem_batch_size      : 0
+mem_ratio           : 1
+loader_kwargs       : {'num_workers': 4, 'pin_memory': True, 'persistent_workers': True}
+valid_loader_kwargs : {'persistent_workers': False}
+
+Continue found, loading checkpoint
+shift, scale, and conv_denominator are overwritten by model_state_dict of checkpoint
+chemical_species are overwritten by checkpoint. This model knows 89 species
+Checkpoint previous epoch was: 600
+epoch start from 1
+checkpoint loading success
+
+Model building...
+Irreps of features
+edge_feature        : 1x0e+1x1e+1x2e+1x3e
+0th node            : 128x0e
+1th node            : 128x0e+64x1e+32x2e+32x3e
+2th node            : 128x0e+64x1e+32x2e+32x3e
+3th node            : 128x0e+64x1e+32x2e+32x3e
+4th node            : 128x0e+64x1e+32x2e+32x3e
+readout irreps      : 128x0e
+# learnable parameters: 1171144
+
+Failed to get error recorder key: TotalLoss or validset is missing. There will be no best checkpoint.
+Entering training loop
+------------------------------------------------------------------------------------------------------------------------
+Epoch 1/1  Batch 32/63  lr: 0.000100
+------------------------------------------------------------------------------------------------------------------------
+                Energy_MAE (eV/atom)   Force_MAE (eV/Å)   Stress_MAE (kbar)   Energy_Loss   Force_Loss   Stress_Loss   TotalLoss  
+----------------------------------------------------------------------------------------------------------------------------------
+trainset                    0.010060           0.035333            2.642851      0.000073     0.000318      0.026391    0.000654
+mptrj_validset              0.005829           0.024377            1.429270      0.000029     0.000205      0.014257    0.000376
+Batch 32 elapsed: 0:00:03.60
+data loading, per (sec): 0.0096
+data loading, sum *ALL* (sec): 0.3073
+------------------------------------------------------------------------------------------------------------------------
+Epoch 1/1  Batch 63/63  lr: 0.000100
+------------------------------------------------------------------------------------------------------------------------
+                Energy_MAE (eV/atom)   Force_MAE (eV/Å)   Stress_MAE (kbar)   Energy_Loss   Force_Loss   Stress_Loss   TotalLoss  
+----------------------------------------------------------------------------------------------------------------------------------
+trainset                    0.012649           0.036586            2.689214      0.000100     0.000333      0.027075    0.000703
+mptrj_validset              0.006296           0.023788            1.432992      0.000031     0.000207      0.014294    0.000381
+Batch 63 elapsed: 0:00:01.64
+data loading, per (sec): 0.0008
+data loading, sum *ALL* (sec): 0.0246
+Epoch 1 elapsed: 0:00:05.24
+Total wall time: 0:00:17.42

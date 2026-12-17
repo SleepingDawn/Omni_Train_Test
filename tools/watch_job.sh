@@ -1,5 +1,7 @@
 #!/bin/bash
 # Watch one Slurm job from the debug node; post start and end to Slack; print one line per event.
+# Slack end message: '[Hangang] Slurm job <id> finished (MM-DD HH:MM)' + sacct table
+# (JobID JobName State Elapsed ExitCode NodeList). Start message off with NOTIFY_START=0.
 # Usage: tools/watch_job.sh <jobid> <run dir> [name]
 # Run it under Claude Code's Monitor (each stdout line is an event) or by hand in the foreground.
 # Ends by itself: when the job's final state is read from sacct, or after MAX_HOURS.
@@ -30,8 +32,28 @@ rows = list(csv.DictReader(open(sys.argv[1])))
 if not rows:
     print('(lc.csv empty)'); sys.exit()
 r = rows[-1]
-v = {k.split('_validset_')[-1]: r[k] for k in r if '_validset_' in k and k.endswith('_MAE')}
+v = {k.split('validset_')[-1]: r[k] for k in r if 'validset_' in k and k.endswith('_MAE')}
 print(f"epoch {r['epoch']} batch {r['batch']} | valid " + ', '.join(f'{k} {float(x):.4g}' for k, x in v.items()))
+PY
+}
+
+finish_msg() {  # $1 = sacct -P output with header; Slack text in the [Hangang] format
+  "$PY" -I - "$1" <<'PY'
+import sys
+from datetime import datetime
+lines = [l.split('|') for l in sys.argv[1].strip().splitlines()]
+head, rows = lines[0], lines[1:]
+end = rows[0][head.index('End')] if rows else ''
+try:
+    when = datetime.strptime(end, '%Y-%m-%dT%H:%M:%S').strftime('%m-%d %H:%M')
+except ValueError:
+    when = end
+cols = [c for c in head if c != 'End']
+tab = [[r[head.index(c)] for c in cols] for r in [head] + rows]
+w = [max(len(r[i]) for r in tab) for i in range(len(cols))]
+body = '\n'.join('  '.join(x.ljust(w[i]) for i, x in enumerate(r)).rstrip() for r in tab)
+job = rows[0][head.index('JobID')] if rows else '?'
+print(f'[Hangang] Slurm job {job} finished ({when})\n```\n{body}\n```')
 PY
 }
 
@@ -53,20 +75,19 @@ while [ "$(date +%s)" -lt "$deadline" ]; do
     gone=0
     if [ "$st" != "$last" ]; then
       echo "STATE job $JOB $st ${out#*|}"
-      [ "$st" = RUNNING ] && slack ":arrow_forward: omni $NAME (job $JOB) RUNNING on ${out#*|}"
+      [ "$st" = RUNNING ] && [ "${NOTIFY_START:-1}" = 1 ] && \
+        slack "[Hangang] Slurm job $JOB started ($(date +'%m-%d %H:%M')) $NAME on ${out#*|}"
       last=$st
     fi
   fi
   if [ $gone -ge 2 ]; then
-    fin=$(sacct -j "$JOB" -X -n -P -o State,ExitCode,Elapsed,NodeList 2>&1)
-    state=${fin%%|*}; state=${state%% *}
+    fin=$(sacct -j "$JOB" -X -P -o JobID,JobName%40,State,Elapsed,ExitCode,NodeList,End 2>&1)
+    rec=$(sed -n 2p <<<"$fin")
+    IFS='|' read -r _ _ state el ec nl _ <<<"$rec"; state=${state%% *}
     case $state in
       COMPLETED|FAILED|CANCELLED|TIMEOUT|NODE_FAIL|OUT_OF_MEMORY|PREEMPTED|BOOT_FAIL|DEADLINE)
-        IFS='|' read -r _ ec el nl <<<"$fin"
         lct=$(lc_tail)
-        icon=':white_check_mark:'; [ "$state" = COMPLETED ] || icon=':x:'
-        slack "$icon omni $NAME (job $JOB) $state exit $ec elapsed $el on $nl
-$lct"
+        slack "$(finish_msg "$fin")"
         echo "JOB_END job $JOB $state exit $ec elapsed $el nodes $nl | $lct"
         exit 0 ;;
       *) echo "WARN job gone from squeue, sacct says '${fin:0:200}'; waiting"; gone=0 ;;
@@ -75,4 +96,4 @@ $lct"
   sleep $(( POLL + RANDOM % 21 ))
 done
 echo "JOB_END job $JOB UNKNOWN (watcher stopped after ${MAX_HOURS} h; check sacct)"
-slack ":warning: omni $NAME (job $JOB): watcher stopped after ${MAX_HOURS} h, state unknown"
+slack "[Hangang] Slurm job $JOB ($NAME): watcher stopped after ${MAX_HOURS} h, state unknown"

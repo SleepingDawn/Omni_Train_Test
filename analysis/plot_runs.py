@@ -46,7 +46,8 @@ def load_run(d):
     world = int(m.group(1)) if m else 1
     bs = yaml.safe_load((d / 'input.yaml').read_text())['data']['batch_size']
     gbatch = bs * world
-    # time per validation segment: "Batch N elapsed: h:mm:ss" (training time between records)
+    # time per segment: "Batch N elapsed: h:mm:ss" = training since the previous record + this record's
+    # validation and checkpoint writing (processing_by_batch.py: timer restarts after the checkpoint)
     seg = [(int(b), hms(t)) for b, t in re.findall(r'Batch (\d+) elapsed: ([\d:.]+)', log)]
     t = pd.DataFrame(seg, columns=['batch', 'sec'])
     if len(t):
@@ -135,7 +136,7 @@ def main(filters):
         axes[0].legend(frameon=False, fontsize=9, labelcolor=TEXT)
     else:
         axes[0].set_title(label(*next(iter(runs.items()))), color=TEXT2, fontsize=10)
-    fig.suptitle('Training time (from "Batch N elapsed" in log.sevenn; excludes start-up and validation)',
+    fig.suptitle('Training time (sum of "Batch N elapsed" in log.sevenn: training + validation + checkpoints; no start-up)',
                  color=TEXT)
     fig.savefig(OUT / 'timing.png', dpi=150)
 

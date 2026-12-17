@@ -20,7 +20,7 @@ Last row of each learning curve (validation set of that run):
 
 | Run | Energy MAE (eV/atom) | Force MAE (eV/Å) | Stress MAE (kbar) | Training time |
 |---|---:|---:|---:|---|
-| test1g_job1384676 | 0.006296 | 0.023788 | 1.433 | 5.2 s for 63 batches (17.4 s wall incl. validation) |
+| test1g_job1384676 | 0.006296 | 0.023788 | 1.433 | 5.2 s for 63 batches incl. 2 validations (17.4 s sevenn wall) |
 
 The 1 GPU test only checks that the pipeline runs (data, LunaTP, DDP launcher, checkpoints).
 It has two learning-curve points and is not a measure of accuracy or speed.
@@ -47,9 +47,9 @@ tools/add_run.sh /scratch/e1448a25/omni2/train_test/n1 n1_job<id>
 git add -A && git commit -m "Add n1_job<id>" && git push
 ```
 
-Training time in `timing.png` is the sum of `Batch N elapsed` in `log.sevenn` (training between
-validation points); start-up, LunaTP kernel build (`precompile.log`, 367 s on first use) and
-validation are not included. Throughput = structures per second over all GPUs.
+Training time in `timing.png` is the sum of `Batch N elapsed` in `log.sevenn`: each segment covers
+training since the previous record plus that record's validation and checkpoint writing. Start-up and
+the LunaTP kernel build (`precompile.log`, 367 s on first use) are not included. Throughput = structures per second over all GPUs.
 
 Training data is not in this repository; `dataset.py` reads it in place under
 `$DATA_ROOT/Dataset/chg_uncorr/lmdb` on HANGANG.

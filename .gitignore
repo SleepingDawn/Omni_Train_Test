@@ -6,3 +6,4 @@ checkpoint_0.pth
 checkpoint_*_*.pth
 *.lmdb
 *.lmdb-lock
+.claude/

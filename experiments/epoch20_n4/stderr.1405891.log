@@ -1,0 +1,100 @@
+/appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1217 13:08:38.667001619 ProcessGroupNCCL.cpp:5138] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank8]:[W1217 13:08:40.384193172 ProcessGroupNCCL.cpp:5138] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank12]:[W1217 13:08:40.717241060 ProcessGroupNCCL.cpp:5138] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank4]:[W1217 13:08:40.088390754 ProcessGroupNCCL.cpp:5138] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+/appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank4]:[W1217 14:17:48.321590413 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[rank8]:[W1217 14:17:48.173230537 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[rank12]:[W1217 14:17:48.952697118 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[rank0]:[W1217 14:17:48.490641740 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[rank6]:[W1217 14:17:48.558752125 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=65, addr=[node0442.hostmgmt2002.cm.hangang.ksc.re.kr]:36634, remote=[node0441.hostmgmt2002.cm.hangang.ksc.re.kr]:25891): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:682 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xc8 (0x40010ad05978 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x65ef7f4 (0x4000dd58f7f4 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x1c4 (0x4000dd597504 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x378 (0x4000e2a2ac48 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xe65bc (0x40004eaa65bc in /usr/lib64/libstdc++.so.6)
+frame #5: <unknown function> + 0x86db0 (0x400010f96db0 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0xf280c (0x40001100280c in /lib64/libc.so.6)
+
+[rank6]:[W1217 14:17:48.569625478 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 6] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+[rank4]:[W1217 14:17:48.597178896 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=65, addr=[node0442.hostmgmt2002.cm.hangang.ksc.re.kr]:36628, remote=[node0441.hostmgmt2002.cm.hangang.ksc.re.kr]:25891): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:682 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xc8 (0x400136705978 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x65ef7f4 (0x400108f8f7f4 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x1c4 (0x400108f97504 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x378 (0x40010e42ac48 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xe65bc (0x40007a4a65bc in /usr/lib64/libstdc++.so.6)
+frame #5: <unknown function> + 0x86db0 (0x40003c996db0 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0xf280c (0x40003ca0280c in /lib64/libc.so.6)
+
+[rank4]:[W1217 14:17:48.599248809 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 4] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+[rank7]:[W1217 14:17:48.624354280 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=65, addr=[node0442.hostmgmt2002.cm.hangang.ksc.re.kr]:36652, remote=[node0441.hostmgmt2002.cm.hangang.ksc.re.kr]:25891): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:682 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xc8 (0x4001102a5978 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x65ef7f4 (0x4000e2b2f7f4 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x1c4 (0x4000e2b37504 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x378 (0x4000e7fcac48 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xe65bc (0x4000540465bc in /usr/lib64/libstdc++.so.6)
+frame #5: <unknown function> + 0x86db0 (0x400016536db0 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0xf280c (0x4000165a280c in /lib64/libc.so.6)
+
+[rank7]:[W1217 14:17:48.626438976 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 7] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+[rank13]:[W1217 14:17:48.291705911 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=65, addr=[node0475.hostmgmt2002.cm.hangang.ksc.re.kr]:40528, remote=[node0441.hostmgmt2002.cm.hangang.ksc.re.kr]:25891): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:682 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xc8 (0x400127975978 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x65ef7f4 (0x4000fa1ff7f4 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x1c4 (0x4000fa207504 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x378 (0x4000ff69ac48 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xe65bc (0x40006b7165bc in /usr/lib64/libstdc++.so.6)
+frame #5: <unknown function> + 0x86db0 (0x40002dc06db0 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0xf280c (0x40002dc7280c in /lib64/libc.so.6)
+
+[rank14]:[W1217 14:17:48.291715031 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=65, addr=[node0475.hostmgmt2002.cm.hangang.ksc.re.kr]:40514, remote=[node0441.hostmgmt2002.cm.hangang.ksc.re.kr]:25891): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:682 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xc8 (0x400123c95978 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x65ef7f4 (0x4000f651f7f4 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x1c4 (0x4000f6527504 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x378 (0x4000fb9bac48 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xe65bc (0x400067a365bc in /usr/lib64/libstdc++.so.6)
+frame #5: <unknown function> + 0x86db0 (0x400029f26db0 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0xf280c (0x400029f9280c in /lib64/libc.so.6)
+
+[rank13]:[W1217 14:17:48.303170552 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 13] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+[rank14]:[W1217 14:17:48.303178903 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 14] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+[rank5]:[W1217 14:17:48.671590123 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=65, addr=[node0442.hostmgmt2002.cm.hangang.ksc.re.kr]:36636, remote=[node0441.hostmgmt2002.cm.hangang.ksc.re.kr]:25891): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:682 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xc8 (0x400123465978 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x65ef7f4 (0x4000f5cef7f4 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x1c4 (0x4000f5cf7504 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x378 (0x4000fb18ac48 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xe65bc (0x4000672065bc in /usr/lib64/libstdc++.so.6)
+frame #5: <unknown function> + 0x86db0 (0x4000296f6db0 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0xf280c (0x40002976280c in /lib64/libc.so.6)
+
+[rank5]:[W1217 14:17:48.673716738 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 5] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+[rank15]:[W1217 14:17:48.429234085 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=65, addr=[node0475.hostmgmt2002.cm.hangang.ksc.re.kr]:40554, remote=[node0441.hostmgmt2002.cm.hangang.ksc.re.kr]:25891): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:682 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xc8 (0x400124f35978 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x65ef7f4 (0x4000f77bf7f4 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x1c4 (0x4000f77c7504 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x378 (0x4000fcc5ac48 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xe65bc (0x400068cd65bc in /usr/lib64/libstdc++.so.6)
+frame #5: <unknown function> + 0x86db0 (0x40002b1c6db0 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0xf280c (0x40002b23280c in /lib64/libc.so.6)
+
+[rank15]:[W1217 14:17:48.431425826 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 15] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+[rank12]:[W1217 14:17:48.435704255 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=65, addr=[node0475.hostmgmt2002.cm.hangang.ksc.re.kr]:40542, remote=[node0441.hostmgmt2002.cm.hangang.ksc.re.kr]:25891): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:682 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xc8 (0x400103a85978 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x65ef7f4 (0x4000d630f7f4 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x1c4 (0x4000d6317504 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x378 (0x4000db7aac48 in /appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xe65bc (0x4000478265bc in /usr/lib64/libstdc++.so.6)
+frame #5: <unknown function> + 0x86db0 (0x400009d16db0 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0xf280c (0x400009d8280c in /lib64/libc.so.6)
+
+[rank12]:[W1217 14:17:48.437813247 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 12] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?

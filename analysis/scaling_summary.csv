@@ -1,2 +1,2 @@
 run,nodes,gpus,global_batch,steps_per_epoch,epochs_done,finished,epoch_time_median_s,total_time_s,structures_per_s,speedup,efficiency,gpu_util_mean_pct,gpu_mem_max_mib,data_loading_per_batch_s
-test1g_job1384676,1,1,32,63,1,True,5.2,5.2,384.7,1.0,1.0,0.0,569.0,0.0052
+epoch20_n4,4,16,512,3077,20,True,207.6,4140.8,7589.3,1.0,1.0,73.9,8311.0,0.0007

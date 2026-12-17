@@ -1,0 +1,3 @@
+GOAL: fine-tune SevenNet-l3i5 on MPtrj for 20 epochs on 4 nodes x 4 GPU (Muon + OneCycleLR, 32 per GPU); output n4/lc*.csv, log.sevenn, checkpoint_20.pth
+PURPOSE: node-parallel speedup to 16 GPU (1 -> 4 nodes)
+SUBMITTED: 2026-12-17 13:07 from /scratch/e1448a25/omni2/train_test/n4: sbatch job.sh (recorded afterwards on 2026-12-17 13:11)

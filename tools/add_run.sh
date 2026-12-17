@@ -14,7 +14,7 @@ mkdir -p "$dst"
 cd "$src"
 # lc.csv, then lc0.csv, lc1.csv ... from resumed legs (sevenn unique_filepath); log.sevenn is appended by every leg
 for f in input.yaml input_continue.yaml job.sh dataset.py lc*.csv log*.sevenn gpu.log precompile.log \
-         checkpoint_best.pth; do
+         goal.*.txt checkpoint_best.pth; do
   [ -f "$f" ] && cp -p "$f" "$dst/"
 done
 # final checkpoint: checkpoint_<int>.pth with the largest epoch

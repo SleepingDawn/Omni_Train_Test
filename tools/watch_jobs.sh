@@ -6,7 +6,8 @@
 # Start notices are sent once per job: the state is kept in STATE_FILE across restarts.
 # Slurm load (HANGANG policy): one squeue for all jobs every POLL (default 180) + 0-20 s, never under 60 s;
 # sacct once for the jobs that left squeue in two polls in a row; backoff 60 -> 900 s on errors.
-# Slack: '[Hangang] Slurm job <id> started/finished (MM-DD HH:MM)' + sacct table; webhook in
+# Slack: '[Hangang] Slurm job <id> started/finished (MM-DD HH:MM)', GOAL/PURPOSE from <run dir>/goal.<id>.txt
+# (tools/submit.sh), sacct table in a code block; webhook in
 # ~/.config/omni2/slack_webhook (chmod 600; never in this repo).
 set -u
 [ $# -ge 1 ] || { echo "usage: $0 jobid:rundir:name ..."; exit 2; }
@@ -46,8 +47,8 @@ print(f"epoch {r['epoch']} batch {r['batch']} | valid " + ', '.join(f'{k} {float
 PY
 }
 
-finish_msg() {  # $1 = sacct -P output (header + one row): Slack text in the [Hangang] format
-  "$PY" -I - "$1" <<'PY'
+finish_msg() {  # $1 = sacct -P output (header + one row), $2 = goal lines: Slack text in the [Hangang] format
+  "$PY" -I - "$1" "${2:-}" <<'PY'
 import sys
 from datetime import datetime
 lines = [l.split('|') for l in sys.argv[1].strip().splitlines()]
@@ -62,8 +63,13 @@ tab = [[r[head.index(c)] for c in cols] for r in [head] + rows]
 w = [max(len(r[i]) for r in tab) for i in range(len(cols))]
 body = '\n'.join('  '.join(x.ljust(w[i]) for i, x in enumerate(r)).rstrip() for r in tab)
 job = rows[0][head.index('JobID')] if rows else '?'
-print(f'[Hangang] Slurm job {job} finished ({when})\n```\n{body}\n```')
+goal = sys.argv[2].strip() if len(sys.argv) > 2 else ''
+print(f'[Hangang] Slurm job {job} finished ({when})' + (f'\n{goal}' if goal else '') + f'\n```\n{body}\n```')
 PY
+}
+
+goal_lines() {  # $1 = job id, $2 = run dir: GOAL / PURPOSE lines recorded by tools/submit.sh
+  grep -E '^(GOAL|PURPOSE):' "$2/goal.$1.txt" 2>/dev/null || true
 }
 
 noted() { grep -q "^$1 $2\$" "$STATE_FILE"; }   # was a notice for (job, state) already sent?
@@ -94,7 +100,8 @@ while [ "$(date +%s)" -lt "$deadline" ]; do
     if ! noted "$j" "$st"; then
       echo "STATE job $j ${NAME[$j]} $st $where"
       [ "$st" = RUNNING ] && [ "${NOTIFY_START:-1}" = 1 ] && \
-        slack "[Hangang] Slurm job $j started ($(date +'%m-%d %H:%M')) ${NAME[$j]} on $where"
+        slack "$(printf '[Hangang] Slurm job %s started (%s) %s on %s\n%s' "$j" "$(date +'%m-%d %H:%M')" \
+                 "${NAME[$j]}" "$where" "$(goal_lines "$j" "${RUN[$j]}")")"
       note "$j" "$st"
     fi
   done
@@ -109,7 +116,7 @@ while [ "$(date +%s)" -lt "$deadline" ]; do
       case $state in
         COMPLETED|FAILED|CANCELLED|TIMEOUT|NODE_FAIL|OUT_OF_MEMORY|PREEMPTED|BOOT_FAIL|DEADLINE)
           slack "$(finish_msg "$head
-$rec")"
+$rec" "$(goal_lines "$j" "${RUN[$j]}")")"
           note "$j" "END"
           echo "JOB_END job $j ${NAME[$j]} $state exit $ec elapsed $el nodes $nl | $(lc_tail "${RUN[$j]}")"
           ended=1 ;;

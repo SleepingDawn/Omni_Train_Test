@@ -40,8 +40,11 @@
 2. 시험이 COMPLETED되면 5개 제출: g1, g2, n1, n4(처음부터), n2(시험 체크포인트에서 이어 감). 각 폴더에서 `sbatch job.sh`.
 3. 24 h를 넘으면(g1 가능성)  앞 leg가 끝나 자리가 나면 `sbatch --dependency=afterok:<앞 job id> job.sh`로 다음 leg.
 4. 끝날 때마다 `omni_train_test/tools/add_run.sh <run dir> epoch20_<폴더>`, `analysis/plot_runs.py`, README 표, push.
-- 감시와 Slack 알림: `omni_train_test/tools/watch_job.sh <jobid> <run dir> epoch20_<폴더>` (디버그 노드,
-  3분마다 `squeue -j`, 끝나면 `sacct` 한 번, `[Hangang] Slurm job <id> finished (MM-DD HH:MM)` + sacct 표).
+- 제출은 GOAL·PURPOSE를 기록하는 `omni_train_test/tools/submit.sh -g "GOAL" -p "PURPOSE" [sbatch 옵션] job.sh`
+  (`goal.<jobid>.txt`, `/scratch/e1448a25/omni2/job_goals.tsv`). `<jobid>`는 새 job 번호로 바뀐다.
+- 감시와 Slack 알림: `omni_train_test/tools/watch_jobs.sh <jobid>:<run dir>:<이름> ...` (디버그 노드, 모든 job을
+  3분마다 `squeue -j` 한 번으로, 끝난 job은 `sacct` 한 번). 알림 = `[Hangang] Slurm job <id> started/finished
+  (MM-DD HH:MM)` + GOAL + PURPOSE + sacct 표(코드 블록). job 하나가 끝날 때마다 종료하므로 남은 job으로 다시 띄운다.
 
 ## 로그에서 볼 것
 - `slurm.<id>.out`: `[train_test] mptrj ... train ..., valid ...`, `resume from ...`, `leg end ... rc=`

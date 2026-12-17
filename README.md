@@ -46,13 +46,14 @@ runs, time per epoch is. Runs longer than 23 h 20 min stop themselves and contin
 
 - [configs/](configs/): `g1`, `g2`, `n1`, `n2`, `n4` inputs and [how to run them](configs/README.md).
 - [experiments/](experiments/): one folder per run with the inputs used, `lc*.csv` (one per leg), `log.sevenn`,
-  `stdout.<job>.log`, `stderr.<job>.log`, `gpu.log`, `precompile.log`, `sacct.txt`, and only the final
+  `stdout.<job>.log`, `stderr.<job>.log`, `gpu.log`, `precompile.log`, `sacct.txt`, `goal.<job>.txt`, and only the final
   (`checkpoint_<epoch>.pth`) and best checkpoint.
 - [analysis/plot_runs.py](analysis/plot_runs.py): redraws the figures and `scaling_summary.csv`.
 - [tools/add_run.sh](tools/add_run.sh): copies a run folder from /scratch into `experiments/`.
-- [tools/watch_jobs.sh](tools/watch_jobs.sh) (several jobs, one `squeue` per poll) and
-  [tools/watch_job.sh](tools/watch_job.sh) (one job): watch Slurm jobs from the debug node and post start and end
-  to Slack (webhook read from `~/.config/omni2/slack_webhook`, not in this repository).
+- [tools/submit.sh](tools/submit.sh): `sbatch` with a recorded GOAL and PURPOSE (`goal.<jobid>.txt` in the run
+  folder, copied into `experiments/`).
+- [tools/watch_jobs.sh](tools/watch_jobs.sh): watches Slurm jobs from the debug node (one `squeue` per poll for all)
+  and posts start and end to Slack with the job's GOAL, PURPOSE and the sacct table (webhook read from `~/.config/omni2/slack_webhook`, not in this repository).
 
 ## Adding a run
 

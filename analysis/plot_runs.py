@@ -2,8 +2,10 @@
 """Learning curves and GPU/node scaling of the SevenNet-l3i5 runs (style of alphalm4/7net_oc20pp_resample).
 
 Run from the repository root:  python analysis/plot_runs.py
+Progress of runs still going (reads the /scratch run folders, writes analysis/progress/):
+                               python analysis/plot_runs.py --src /scratch/e1448a25/omni2/train_test
 Reads experiments/<run>/{lc*.csv, log*.sevenn, input.yaml, gpu.log} for the runs in RUNS that exist
-(lc.csv, lc0.csv, lc1.csv ... are the legs of one run; log.sevenn is appended by every leg).
+(each resumed leg writes new files: lc.csv, lc0.csv, lc1.csv ... and log.sevenn, log0.sevenn ...).
 Writes under analysis/:
   training_validation_vs_epoch.png    valid energy / force / stress MAE and learning rate vs epoch
   training_validation_vs_frames.png   the same vs structures seen (M)
@@ -24,6 +26,7 @@ import matplotlib.pyplot as plt
 import yaml
 from matplotlib import font_manager as fm
 from matplotlib.lines import Line2D
+from matplotlib.ticker import FixedLocator, NullFormatter, NullLocator
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
@@ -166,17 +169,19 @@ def read_run(folder: Path) -> dict:
     }
 
 
-def read_runs() -> dict[str, dict]:
+def read_runs(src: Path = EXP) -> dict[str, dict]:
+    """Runs of RUNS under src: experiments/<name>, or a live run folder <src>/<g1|g2|n1|n2|n4>."""
     data = {}
     for name in RUNS:
-        folder = EXP / name
-        if lc_files(folder) and list(folder.glob("log*.sevenn")):
-            data[name] = read_run(folder)
-            print(f"{name}: {folder}")
+        for folder in (src / name, src / name.split("_", 1)[-1]):
+            if lc_files(folder) and list(folder.glob("log*.sevenn")) and (folder / "input.yaml").exists():
+                data[name] = read_run(folder)
+                print(f"{name}: {folder}")
+                break
     if any(RUNS[n]["main"] for n in data):
         data = {n: r for n, r in data.items() if RUNS[n]["main"]}
     if not data:
-        raise SystemExit("no run of RUNS found in experiments/")
+        raise SystemExit(f"no run of RUNS found in {src}")
     return data
 
 
@@ -196,7 +201,8 @@ def plot_kw(spec: dict, n_points: int = 0) -> dict:
 
 def legend(fig, names) -> None:
     handles = [Line2D([0], [0], lw=1.2, label=RUNS[n]["label"], **plot_kw(RUNS[n])) for n in names]
-    fig.legend(handles=handles, frameon=False, loc="lower center", ncol=min(len(handles), 3), fontsize=8)
+    fig.legend(handles=handles, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 0.0),
+               ncol=min(len(handles), 3), fontsize=8)
 
 
 def save(fig, out_png: Path) -> None:
@@ -217,8 +223,9 @@ def make_lc_fig(runs: dict, xkey: str, xlabel: str, out_png: Path, xscale: float
             ax.set_yscale("log")
         style_axis(ax, title, ylabel)
     legend(fig, runs)
-    fig.supxlabel(xlabel, fontsize=8, y=0.08)
-    fig.subplots_adjust(left=0.13, right=0.98, bottom=0.20, top=0.91, wspace=0.36, hspace=0.46)
+    two_rows = len(runs) > 3
+    fig.supxlabel(xlabel, fontsize=8, y=0.135 if two_rows else 0.08)
+    fig.subplots_adjust(left=0.13, right=0.98, bottom=0.25 if two_rows else 0.20, top=0.91, wspace=0.36, hspace=0.46)
     save(fig, out_png)
 
 
@@ -272,20 +279,40 @@ def make_scaling_fig(runs: dict, out_png: Path) -> list[dict]:
         ax.set_xlabel("GPUs", fontsize=8)
     axes[0, 1].set_yscale("log")
     axes[1, 0].set_yscale("log", base=2)
+    for ax, ticks in ((axes[0, 1], [1, 2, 3, 5, 10, 20, 30, 50, 100, 200]), (axes[1, 0], [1, 2, 4, 8, 16])):
+        ax.yaxis.set_major_locator(FixedLocator(ticks))
+        ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:g}"))
+        ax.yaxis.set_minor_locator(NullLocator())
+        ax.yaxis.set_minor_formatter(NullFormatter())
     axes[1, 1].set_ylim(0, 110)
     legend(fig, runs)
-    fig.subplots_adjust(left=0.13, right=0.98, bottom=0.20, top=0.91, wspace=0.40, hspace=0.62)
+    fig.subplots_adjust(left=0.13, right=0.98, bottom=0.22 if len(runs) > 3 else 0.20, top=0.91, wspace=0.40, hspace=0.62)
     save(fig, out_png)
     return rows
 
 
 def main() -> None:
+    import argparse
+    from datetime import datetime
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--src", type=Path, default=EXP,
+                    help="where the runs are: experiments/ (default) or the live run folder on /scratch, "
+                         "e.g. /scratch/e1448a25/omni2/train_test (runs in progress are plotted up to now)")
+    ap.add_argument("--out", type=Path, default=None,
+                    help="output folder (default analysis/, or analysis/progress/ when --src is not experiments/)")
+    args = ap.parse_args()
+    out = args.out or (HERE if args.src.resolve() == EXP.resolve() else HERE / "progress")
+    out.mkdir(parents=True, exist_ok=True)
     configure_plot_style()
-    runs = read_runs()
-    make_lc_fig(runs, "epoch", "Epoch", HERE / "training_validation_vs_epoch.png")
-    make_lc_fig(runs, "frames_seen", "Structures seen (M)", HERE / "training_validation_vs_frames.png", xscale=1.0e6)
-    rows = make_scaling_fig(runs, HERE / "scaling.png")
-    with (HERE / "scaling_summary.csv").open("w", newline="") as handle:
+    runs = read_runs(args.src)
+    make_lc_fig(runs, "epoch", "Epoch", out / "training_validation_vs_epoch.png")
+    make_lc_fig(runs, "frames_seen", "Structures seen (M)", out / "training_validation_vs_frames.png", xscale=1.0e6)
+    rows = make_scaling_fig(runs, out / "scaling.png")
+    if out != HERE:
+        lines = [f"Snapshot {datetime.now():%Y-%m-%d %H:%M} from {args.src}", ""]
+        lines += [f"- {r['run']}: {r['epochs_done']} complete epochs, finished={r['finished']}" for r in rows]
+        (out / "SNAPSHOT.md").write_text("\n".join(lines) + "\n")
+    with (out / "scaling_summary.csv").open("w", newline="") as handle:
         w = csv.DictWriter(handle, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)

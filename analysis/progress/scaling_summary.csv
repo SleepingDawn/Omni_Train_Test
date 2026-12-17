@@ -1,0 +1,6 @@
+run,nodes,gpus,global_batch,steps_per_epoch,epochs_done,finished,epoch_time_median_s,total_time_s,structures_per_s,speedup,efficiency,gpu_util_mean_pct,gpu_mem_max_mib,data_loading_per_batch_s
+epoch20_g1,1,1,32,49232,1,False,3020.8,3020.8,521.5,1.0,1.0,40.4,7257.0,0.0006
+epoch20_g2,1,2,64,24616,1,False,1908.3,2856.9,825.6,1.583,0.792,49.1,7775.0,0.0006
+epoch20_n1,1,4,128,12308,4,False,778.2,3109.7,2024.5,3.882,0.97,54.4,8231.0,0.0006
+epoch20_n2,2,8,256,6154,12,False,395.4,4759.2,3984.8,7.641,0.955,62.6,8270.0,0.0006
+epoch20_n4,4,16,512,3077,16,False,207.6,3314.5,7588.7,14.551,0.909,74.3,8311.0,0.0007

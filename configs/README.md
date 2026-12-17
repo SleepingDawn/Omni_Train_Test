@@ -32,7 +32,7 @@
   `--exclusive`). `--time=1-00:00:00`(normal 최대 24 h), `NEPOCH=20`(`checkpoint_20.pth`가 있으면 끝). srun은 할당에서 노드·task 수를 읽어 GPU당 1 task,
   `--cpus-per-task=72`. 2노드 이상이면 set-env.sh가 aws-ofi-nccl(Slingshot)과 `NCCL_PROTO=^LL128`을 켠다.
   `TRAIN_WALL`(23h20m)에 스스로 멈추고(exit 0), 다음 leg(`sbatch --dependency=afterok:<id> job.sh`)가 최신
-  체크포인트에서 이어 간다. 이어 받은 leg는 `lc0.csv`, `lc1.csv` ...를 새로 쓰고 `log.sevenn`에는 덧붙인다.
+  체크포인트에서 이어 간다. 이어 받은 leg는 `lc0.csv`, `log0.sevenn`, 그다음 `lc1.csv`, `log1.sevenn` ...을 새로 쓴다.
 
 ## 순서 (한강 정책: 새 스크립트는 첫 job이 COMPLETED된 뒤에 나머지; normal은 사용자당 active job 5개)
 1. 짧은 시험 leg(2노드, 20 epoch 설정 그대로, Muon·DDP·Slingshot 경로 확인, 25분 학습 후 스스로 멈춤 = COMPLETED):

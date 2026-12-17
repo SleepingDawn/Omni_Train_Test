@@ -8,6 +8,9 @@ analysis of how training can be accelerated on this hardware (GH200 nodes, 4 GPU
 
 ![Validation MAE and learning rate versus epoch](analysis/training_validation_vs_epoch.png)
 
+**Runs in progress:** [snapshot](analysis/progress/SNAPSHOT.md) of the live run folders
+(`python analysis/plot_runs.py --src /scratch/e1448a25/omni2/train_test`, written to `analysis/progress/`).
+
 [Validation MAE versus structures seen](analysis/training_validation_vs_frames.png),
 [scaling](analysis/scaling.png) ([numbers](analysis/scaling_summary.csv)) and
 [figure notes](analysis/PLOT_NOTES.md).

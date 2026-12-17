@@ -33,7 +33,7 @@ runs, time per epoch is. Runs longer than 23 h 20 min stop themselves and contin
 
 | Run | Time / epoch (median) | Structures/s | Speedup | Efficiency | Valid E MAE (eV/atom) | Valid F MAE (eV/Å) | Valid S MAE (kbar) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| epoch20_n1 | 12 min 56 s | 2,029 | 4.03* | 101 %* | 0.007982 | 0.028038 | 2.213 |
+| epoch20_n1 | 12 min 56 s | 2,029 | 4.03* | 101 %* | 0.007980 | 0.028044 | 2.213 |
 | epoch20_n2 | 6 min 35 s | 3,988 | 7.91* | 99 %* | 0.007910 | 0.027776 | 2.189 |
 | epoch20_n4 | 3 min 28 s | 7,589 | 15.1* | 94 %* | 0.007858 | 0.027595 | 2.172 |
 | test1g_job1384676 | 5.2 s | 385 | - | - | 0.006296 | 0.023788 | 1.433 |

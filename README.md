@@ -21,11 +21,11 @@ runs, time per epoch is. Runs longer than 23 h 20 min stop themselves and contin
 
 | Run | Slurm job(s) | Nodes x GPU | Global batch | Steps / epoch | Status |
 |---|---|---|---:|---:|---|
-| epoch20_g1 | - | 1 x 1 | 32 | 49,232 | planned |
-| epoch20_g2 | - | 1 x 2 | 64 | 24,616 | planned |
-| epoch20_n1 | - | 1 x 4 | 128 | 12,308 | planned |
-| epoch20_n2 | - | 2 x 4 | 256 | 6,154 | planned (short test leg first) |
-| epoch20_n4 | - | 4 x 4 | 512 | 3,077 | planned |
+| epoch20_g1 | 1405887 | 1 x 1 | 32 | 49,232 | submitted 2026-12-17 |
+| epoch20_g2 | 1405888 | 1 x 2 | 64 | 24,616 | submitted 2026-12-17 |
+| epoch20_n1 | 1405889 | 1 x 4 | 128 | 12,308 | submitted 2026-12-17 |
+| epoch20_n2 | 1405346 (test leg, 3.5 epochs), 1405890 | 2 x 4 | 256 | 6,154 | submitted 2026-12-17; test leg 6 min 40 s per epoch |
+| epoch20_n4 | 1405891 | 4 x 4 | 512 | 3,077 | submitted 2026-12-17 |
 | [test1g_job1384676](experiments/test1g_job1384676/) | 1384676 | 1 x 1 | 32 | 63 (2,000 str.) | COMPLETED 2026-12-16, pipeline test (Adam) |
 
 | Run | Time / epoch (median) | Structures/s | Speedup | Efficiency | Valid E MAE (eV/atom) | Valid F MAE (eV/Å) | Valid S MAE (kbar) |
@@ -50,7 +50,8 @@ runs, time per epoch is. Runs longer than 23 h 20 min stop themselves and contin
   (`checkpoint_<epoch>.pth`) and best checkpoint.
 - [analysis/plot_runs.py](analysis/plot_runs.py): redraws the figures and `scaling_summary.csv`.
 - [tools/add_run.sh](tools/add_run.sh): copies a run folder from /scratch into `experiments/`.
-- [tools/watch_job.sh](tools/watch_job.sh): watches a Slurm job from the debug node and posts start and end
+- [tools/watch_jobs.sh](tools/watch_jobs.sh) (several jobs, one `squeue` per poll) and
+  [tools/watch_job.sh](tools/watch_job.sh) (one job): watch Slurm jobs from the debug node and post start and end
   to Slack (webhook read from `~/.config/omni2/slack_webhook`, not in this repository).
 
 ## Adding a run

@@ -1,0 +1,14 @@
+/appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1217 12:37:16.276023706 ProcessGroupNCCL.cpp:5138] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank4]:[W1217 12:37:19.122693265 ProcessGroupNCCL.cpp:5138] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+LunaTP: building kernels in 16 processes (once per model; SEVENNET_LUNATP_PRECOMPILE_WORKERS=0 disables)
+/appsdata/e1448a25/omni2/env/venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+srun: got SIGCONT
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-17T13:01:56.937] error: *** STEP 1405346.0 ON node1175 CANCELLED AT 2026-12-17T13:01:56 DUE to SIGNAL Killed ***
+srun: error: node1176: tasks 4-7: Killed
+srun: Terminating StepId=1405346.0
+srun: error: node1175: tasks 0-3: Killed

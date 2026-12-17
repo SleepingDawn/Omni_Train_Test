@@ -1,0 +1,3 @@
+GOAL: test leg of n2: fine-tune SevenNet-l3i5 on MPtrj, 20-epoch settings, 2 nodes x 4 GPU, stop after 25 min; output n2/lc.csv, log.sevenn, checkpoint_*.pth
+PURPOSE: check Muon, DDP over Slingshot (AWS Libfabric) and checkpointing before the 5 scaling runs
+SUBMITTED: 2026-12-17 12:35 from /scratch/e1448a25/omni2/train_test/n2: sbatch --time=00:40:00 --export=ALL,TRAIN_WALL=25m job.sh (recorded afterwards on 2026-12-17 13:11)

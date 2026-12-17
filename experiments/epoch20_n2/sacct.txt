@@ -1,0 +1,4 @@
+JobID                         JobName  Partition      State ExitCode               Start                 End    Elapsed   NNodes        NodeList                                                    AllocTRES 
+------------ ------------------------ ---------- ---------- -------- ------------------- ------------------- ---------- -------- --------------- ------------------------------------------------------------ 
+1405346                  omni-l3i5-n2     normal  COMPLETED      0:0 2026-12-17T12:35:33 2026-12-17T13:01:59   00:26:26        2 node[1175-1176] billing=576,cpu=576,energy=4636572,gres/gpu=8,mem=1560000M,+ 
+1405890                  omni-l3i5-n2     normal  COMPLETED      0:0 2026-12-17T13:07:58 2026-12-17T14:57:13   01:49:15        2 node[0578-0579] billing=576,cpu=576,energy=19909708,gres/gpu=8,mem=1560000M+ 

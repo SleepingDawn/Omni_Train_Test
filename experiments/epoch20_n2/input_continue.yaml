@@ -1,0 +1,101 @@
+model:
+  chemical_species: auto
+  cutoff: 5.0
+  channel: 128
+  is_parity: false
+  lmax: 3
+  num_convolution_layer: 5
+  irreps_manual:
+  - 128x0e
+  - 128x0e+64x1e+32x2e+32x3e
+  - 128x0e+64x1e+32x2e+32x3e
+  - 128x0e+64x1e+32x2e+32x3e
+  - 128x0e+64x1e+32x2e+32x3e
+  - 128x0e
+  weight_nn_hidden_neurons:
+  - 64
+  - 64
+  radial_basis:
+    radial_basis_name: bessel
+    bessel_basis_num: 8
+  cutoff_function:
+    cutoff_function_name: poly_cut
+    poly_cut_p_value: 6
+  act_radial: silu
+  act_gate:
+    e: silu
+    o: tanh
+  act_scalar:
+    e: silu
+    o: tanh
+  self_connection_type: linear
+  interaction_type: nequip
+  use_bias_in_linear: false
+  readout_as_fcn: false
+  train_shift_scale: false
+  train_denominator: false
+  use_lunatp: true
+train:
+  random_seed: 1
+  train_shuffle: true
+  is_train_stress: true
+  epoch: 20
+  train_by_batch: true
+  use_modality: false
+  per_epoch: 0.5
+  loss: Huber
+  loss_param:
+    delta: 0.01
+  force_loss_weight: 1.0
+  stress_loss_weight: 0.01
+  optimizer: muon
+  optim_param:
+    muon:
+      lr: 0.001
+    adam:
+      lr: 0.0001
+  scheduler: onecyclelr
+  scheduler_param:
+    max_lr:
+    - 0.001
+    - 0.0001
+    epochs: 20
+    pct_start: 0.01
+    anneal_strategy: cos
+    cycle_momentum: false
+    div_factor: 25.0
+    final_div_factor: 4.0
+  error_record:
+  - - Energy
+    - MAE
+  - - Force
+    - MAE
+  - - Stress
+    - MAE
+  - - Energy
+    - Loss
+  - - Force
+    - Loss
+  - - Stress
+    - Loss
+  - - TotalLoss
+    - None
+  best_metric: TotalLoss
+  continue:
+    checkpoint: checkpoint_4_1.pth
+    reset_optimizer: false
+    reset_scheduler: false
+    reset_epoch: false
+    reset_data_progress: false
+data:
+  batch_size: 32
+  shift: 0.0
+  scale: 1.0
+  dataset_type: custom
+  load_trainset_path: ./dataset.py
+  loader_kwargs:
+    num_workers: 4
+    pin_memory: true
+    persistent_workers: true
+  valid_loader_kwargs:
+    persistent_workers: false

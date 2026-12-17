@@ -1,0 +1,231 @@
+SevenNet: Scalable EquiVariance-Enabled Neural Network
+version 0.13.0, Thu Dec 17 12:37:14 2026
+
+                ****
+              ********                                   .
+              *//////,  ..                               .            ,*.
+               ,,***.         ..                        ,          ********.                                  ./,
+             .      .                ..   /////.       .,       . */////////                               /////////.
+        .&@&/        .                  .(((((((..     /           *//////*.  ...                         *((((((((((.
+     @@@@@@@@@@*    @@@@@@@@@@  @@@@@    *((@@@@@     (     %@@@@@@@@@@  .@@@@@@     ..@@@@.   @@@@@@*    .(@@@@@(((*
+    @@@@@.          @@@@         @@@@@ .   @@@@@      #     %@@@@         @@@@@@@@     @@@@(,  @@@@@@@@.    @@@@@(*.
+    %@@@@@@@&       @@@@@@@@@@    @@@@@   @@@@@      #  ., .%@@@@@@@@@    @@@@@@@@@@   @@@@,   @@@@@@@@@@   @@@@@
+    ,(%@@@@@@@@@    @@@@@@@@@@     @@@@@ @@@@&       (//////%@@@@@@@@@    @@@@  @@@@@@ @@@@  . @@@@@  @@@@@.@@@@@
+        .   @@@@@   @@@@ .       .  @@@@@@@@%   . . ( .////,%@@@@         @@@@    @@@@@@@@@    @@@@@    @@@@@@@@@
+    (@@@@@@@@@@@    @@@@@@@@@@**.    @@@@@@*       *.      .%@@@@@@@@@@   @@@@    . @@@@@@@    @@@@@     .@@@@@@@
+     @@@@@@@@@.     @@@@@@@@@@///,    @@@@.      . /        %@@@@@@@@@@   @@@@***,    @@@@@    @@@@@        @@@@@
+           .           //////////*.               /           .            .*******...             . ,.
+          .&&&&&...     ,//////*.       ...////.  /            ,*/.     .   ,////,               .,/////
+          &@@@@@@                         ,(/((, *           ,((((((.                              .***.
+           ,/@(,                            ..   *            ,((((*
+                                                ,
+                                               .
+Distributed training enabled, total world size is 8
+successfully read yaml config!
+
+from model configuration
+chemical_species    : auto
+_number_of_species  : auto
+_type_map           : auto
+cutoff              : 5.0
+channel             : 128
+irreps_manual       : ['128x0e', '128x0e+64x1e+32x2e+32x3e', '128x0e+64x1e+32x2e+32x3e', '128x0e+64x1e+32x2e+32x3e', \
+                       '128x0e+64x1e+32x2e+32x3e', '128x0e']
+drop_unused_tp_irreps: False
+lmax                : 3
+lmax_edge           : -1
+lmax_node           : -1
+is_parity           : False
+num_convolution_layer: 5
+radial_basis        : {'radial_basis_name': 'bessel', 'bessel_basis_num': 8}
+cutoff_function     : {'cutoff_function_name': 'poly_cut', 'poly_cut_p_value': 6}
+act_radial          : silu
+act_scalar          : {'e': 'silu', 'o': 'tanh'}
+act_gate            : {'e': 'silu', 'o': 'tanh'}
+weight_nn_hidden_neurons: [64, 64]
+conv_denominator    : avg_num_neigh
+train_denominator   : False
+train_shift_scale   : False
+train_shift         : False
+train_scale         : False
+train_shift_modals  : None
+use_bias_in_linear  : False
+use_modal_node_embedding: False
+use_modal_self_inter_intro: False
+use_modal_self_inter_outro: False
+use_modal_output_block: False
+readout_as_fcn      : False
+readout_fcn_hidden_neurons: [30, 30]
+readout_fcn_activation: relu
+self_connection_type: linear
+interaction_type    : nequip
+architecture        : sevennet
+use_ffn             : True
+ffn_hidden_scale    : 2
+norm_eps            : 1e-05
+ffn_type            : gate
+ffn_s2_channels     : None
+use_final_norm      : False
+radial_pair_embedding: False
+readout_activation  : None
+edge_gate           : None
+_normalize_sph      : True
+use_flash_tp        : False
+cuequivariance_config: {}
+use_oeq             : False
+use_lunatp          : True
+
+from train configuration
+device              : cuda
+random_seed         : 1
+epoch               : 20
+loss                : Huber
+loss_param          : {'delta': 0.01}
+optimizer           : muon
+optim_param         : {'muon': {'lr': 0.001}, 'adam': {'lr': 0.0001}}
+scheduler           : onecyclelr
+scheduler_param     : {'max_lr': [0.001, 0.0001], 'epochs': 20, 'pct_start': 0.01, 'anneal_strategy': 'cos', \
+                       'cycle_momentum': False, 'div_factor': 25.0, 'final_div_factor': 4.0}
+energy_loss_weight  : 1.0
+force_loss_weight   : 1.0
+stress_loss_weight  : 0.01
+grad_clip           : None
+regularization_param: {}
+per_epoch           : 0.5
+train_by_batch      : True
+continue            : \
+                       {'checkpoint': '/home01/e1448a25/workdir/omni2/SevenNet_dev/sevenn/pretrained_potentials/SevenNet_l3i5/checkpoint_l3i5.pth', \
+                       'reset_optimizer': True, 'reset_scheduler': True, 'reset_epoch': True, \
+                       'reset_data_progress': True, 'use_statistic_values_of_checkpoint': True, \
+                       'use_statistic_values_for_cp_modal_only': True}
+csv_log             : log.csv
+num_workers         : 0
+is_train_stress     : True
+train_shuffle       : True
+error_record        : [['Energy', 'MAE'], ['Force', 'MAE'], ['Stress', 'MAE'], ['Energy', 'Loss'], ['Force', 'Loss'], ['Stress', 'Loss'], \
+                       ['TotalLoss', 'None']]
+best_metric         : TotalLoss
+use_weight          : False
+use_modality        : False
+is_ddp              : True
+ddp_backend         : nccl
+local_rank          : 0
+rank                : 0
+world_size          : 8
+
+from data configuration
+load_trainset_path  : ['./dataset.py']
+dtype               : single
+data_format         : ase
+data_format_args    : {}
+save_dataset_path   : False
+save_by_label       : False
+save_by_train_valid : False
+data_divide_ratio   : 0.0
+batch_size          : 32
+preprocess_num_cores: 1
+compute_statistics  : True
+dataset_type        : custom
+use_modal_wise_shift: False
+use_modal_wise_scale: False
+shift               : 0.0
+scale               : 1.0
+rehearsal           : False
+mem_batch_size      : 0
+mem_ratio           : 1
+loader_kwargs       : {'num_workers': 4, 'pin_memory': True, 'persistent_workers': True}
+valid_loader_kwargs : {'persistent_workers': False}
+
+Continue found, loading checkpoint
+shift, scale, and conv_denominator are overwritten by model_state_dict of checkpoint
+chemical_species are overwritten by checkpoint. This model knows 89 species
+Checkpoint previous epoch was: 600
+epoch start from 1
+checkpoint loading success
+
+Model building...
+Irreps of features
+edge_feature        : 1x0e+1x1e+1x2e+1x3e
+0th node            : 128x0e
+1th node            : 128x0e+64x1e+32x2e+32x3e
+2th node            : 128x0e+64x1e+32x2e+32x3e
+3th node            : 128x0e+64x1e+32x2e+32x3e
+4th node            : 128x0e+64x1e+32x2e+32x3e
+readout irreps      : 128x0e
+# learnable parameters: 1171144
+
+Entering training loop
+------------------------------------------------------------------------------------------------------------------------
+Epoch 1/20  Batch 3077/6154  lr: 0.000999
+------------------------------------------------------------------------------------------------------------------------
+          Energy_MAE (eV/atom)   Force_MAE (eV/Å)   Stress_MAE (kbar)   Energy_Loss   Force_Loss   Stress_Loss   TotalLoss  
+----------------------------------------------------------------------------------------------------------------------------
+trainset              0.008444           0.029632            2.371622      0.000057     0.000258      0.023679    0.000552
+validset              0.007786           0.027032            2.152854      0.000050     0.000231      0.021482    0.000496
+Best checkpoint written
+Batch 3077 elapsed: 0:03:24.87
+data loading, per (sec): 0.0007
+data loading, sum *ALL* (sec): 17.6963
+------------------------------------------------------------------------------------------------------------------------
+Epoch 1/20  Batch 6154/6154  lr: 0.000996
+------------------------------------------------------------------------------------------------------------------------
+          Energy_MAE (eV/atom)   Force_MAE (eV/Å)   Stress_MAE (kbar)   Energy_Loss   Force_Loss   Stress_Loss   TotalLoss  
+----------------------------------------------------------------------------------------------------------------------------
+trainset              0.008482           0.029783            2.378721      0.000057     0.000260      0.023750    0.000554
+validset              0.007754           0.027227            2.163299      0.000050     0.000235      0.021491    0.000500
+Batch 6154 elapsed: 0:03:19.87
+data loading, per (sec): 0.0006
+data loading, sum *ALL* (sec): 14.8641
+Epoch 1 elapsed: 0:06:44.75
+------------------------------------------------------------------------------------------------------------------------
+Epoch 2/20  Batch 3077/6154  lr: 0.000990
+------------------------------------------------------------------------------------------------------------------------
+          Energy_MAE (eV/atom)   Force_MAE (eV/Å)   Stress_MAE (kbar)   Energy_Loss   Force_Loss   Stress_Loss   TotalLoss  
+----------------------------------------------------------------------------------------------------------------------------
+trainset              0.008455           0.029750            2.380053      0.000057     0.000259      0.023764    0.000554
+validset              0.007835           0.027192            2.172244      0.000050     0.000232      0.021654    0.000499
+Batch 3077 elapsed: 0:03:19.55
+data loading, per (sec): 0.0006
+data loading, sum *ALL* (sec): 15.6799
+------------------------------------------------------------------------------------------------------------------------
+Epoch 2/20  Batch 6154/6154  lr: 0.000980
+------------------------------------------------------------------------------------------------------------------------
+          Energy_MAE (eV/atom)   Force_MAE (eV/Å)   Stress_MAE (kbar)   Energy_Loss   Force_Loss   Stress_Loss   TotalLoss  
+----------------------------------------------------------------------------------------------------------------------------
+trainset              0.008509           0.029767            2.387934      0.000057     0.000260      0.023843    0.000555
+validset              0.007936           0.027340            2.166526      0.000052     0.000238      0.021663    0.000506
+Batch 6154 elapsed: 0:03:19.21
+data loading, per (sec): 0.0006
+data loading, sum *ALL* (sec): 14.8666
+Epoch 2 elapsed: 0:06:38.76
+------------------------------------------------------------------------------------------------------------------------
+Epoch 3/20  Batch 3077/6154  lr: 0.000967
+------------------------------------------------------------------------------------------------------------------------
+          Energy_MAE (eV/atom)   Force_MAE (eV/Å)   Stress_MAE (kbar)   Energy_Loss   Force_Loss   Stress_Loss   TotalLoss  
+----------------------------------------------------------------------------------------------------------------------------
+trainset              0.008524           0.029876            2.397244      0.000058     0.000260      0.023936    0.000557
+validset              0.007870           0.027341            2.180890      0.000052     0.000236      0.021875    0.000506
+Batch 3077 elapsed: 0:03:20.57
+data loading, per (sec): 0.0006
+data loading, sum *ALL* (sec): 15.5733
+------------------------------------------------------------------------------------------------------------------------
+Epoch 3/20  Batch 6154/6154  lr: 0.000952
+------------------------------------------------------------------------------------------------------------------------
+          Energy_MAE (eV/atom)   Force_MAE (eV/Å)   Stress_MAE (kbar)   Energy_Loss   Force_Loss   Stress_Loss   TotalLoss  
+----------------------------------------------------------------------------------------------------------------------------
+trainset              0.008432           0.029607            2.365716      0.000057     0.000258      0.023620    0.000551
+validset              0.007889           0.027409            2.178143      0.000051     0.000236      0.021732    0.000504
+Batch 6154 elapsed: 0:03:20.30
+data loading, per (sec): 0.0006
+data loading, sum *ALL* (sec): 14.8386
+Epoch 3 elapsed: 0:06:40.87
+------------------------------------------------------------------------------------------------------------------------
+Epoch 4/20  Batch 3077/6154  lr: 0.000934
+------------------------------------------------------------------------------------------------------------------------
+          Energy_MAE (eV/atom)   Force_MAE (eV/Å)   Stress_MAE (kbar)   Energy_Loss   Force_Loss   Stress_Loss   TotalLoss  
+----------------------------------------------------------------------------------------------------------------------------
+trainset              0.008465           0.029655            2.371654      0.000057     0.000259      0.023680    0.000552
+validset              0.007939           0.027470            2.170948      0.000053     0.000240      0.021842    0.000511
+Batch 3077 elapsed: 0:03:21.19
+data loading, per (sec): 0.0006
+data loading, sum *ALL* (sec): 15.6550

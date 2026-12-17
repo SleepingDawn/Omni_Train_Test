@@ -1,4 +1,4 @@
-Snapshot 2026-12-17 14:05 from /scratch/e1448a25/omni2/train_test
+Snapshot 2026-12-17 14:06 from /scratch/e1448a25/omni2/train_test
 
 ![learning curves](training_validation_vs_epoch.png)
 

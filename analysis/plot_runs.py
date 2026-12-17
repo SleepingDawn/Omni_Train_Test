@@ -309,7 +309,9 @@ def main() -> None:
     make_lc_fig(runs, "frames_seen", "Structures seen (M)", out / "training_validation_vs_frames.png", xscale=1.0e6)
     rows = make_scaling_fig(runs, out / "scaling.png")
     if out != HERE:
-        lines = [f"Snapshot {datetime.now():%Y-%m-%d %H:%M} from {args.src}", ""]
+        lines = [f"Snapshot {datetime.now():%Y-%m-%d %H:%M} from {args.src}", "",
+                 "![learning curves](training_validation_vs_epoch.png)", "", "![scaling](scaling.png)", "",
+                 "[numbers](scaling_summary.csv), [vs structures seen](training_validation_vs_frames.png)", ""]
         lines += [f"- {r['run']}: {r['epochs_done']} complete epochs, finished={r['finished']}" for r in rows]
         (out / "SNAPSHOT.md").write_text("\n".join(lines) + "\n")
     with (out / "scaling_summary.csv").open("w", newline="") as handle:

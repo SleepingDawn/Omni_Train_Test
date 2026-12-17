@@ -1,12 +1,12 @@
-# omni_train_test: SevenNet-l3i5 on MPtrj, 1-epoch GPU / node scaling (KISTI HANGANG, GH200)
+# omni_train_test: SevenNet-l3i5 on MPtrj, 50-epoch GPU / node scaling (KISTI HANGANG, GH200)
 
 The pretrained SevenNet-l3i5 (`sevenn/pretrained_potentials/SevenNet_l3i5/checkpoint_l3i5.pth`,
-SevenNet 0.13.0 from the `train-v2` branch of SevenNet_dev) is fine-tuned for one full epoch of
+SevenNet 0.13.0 from the `train-v2` branch of SevenNet_dev) is fine-tuned for 50 epochs of
 MPtrj (CHGNet uncorrected, `chg_uncorr/lmdb`: 1,575,394 train, last 5,000 valid) on 1, 2 and 4 GPUs
 of one node and on 2 and 4 nodes. The goal is the time gain from GPU and node parallelism and an
 analysis of how training can be accelerated on this hardware (GH200 nodes, 4 GPUs each, Slingshot).
 
-![Validation MAE and learning rate versus training fraction](analysis/training_validation_vs_fraction.png)
+![Validation MAE and learning rate versus epoch](analysis/training_validation_vs_epoch.png)
 
 [Validation MAE versus structures seen](analysis/training_validation_vs_frames.png),
 [scaling](analysis/scaling.png) ([numbers](analysis/scaling_summary.csv)) and
@@ -16,35 +16,36 @@ analysis of how training can be accelerated on this hardware (GH200 nodes, 4 GPU
 
 Weak scaling: 32 structures per GPU in every run, so the global batch and the number of steps per epoch
 change with the GPU count. All runs use the same Muon + OneCycleLR settings
-([configs/](configs/README.md)); accuracy after one epoch is therefore not directly comparable between
-runs, time is.
+([configs/](configs/README.md)); accuracy at a given epoch is therefore not directly comparable between
+runs, time per epoch is. Runs longer than 23 h 20 min stop themselves and continue in a further 24 h job.
 
-| Run | Slurm job | Nodes x GPU | Global batch | Steps / epoch | Status |
+| Run | Slurm job(s) | Nodes x GPU | Global batch | Steps / epoch | Status |
 |---|---|---|---:|---:|---|
-| epoch1_g1 | - | 1 x 1 | 32 | 49,232 | planned |
-| epoch1_g2 | - | 1 x 2 | 64 | 24,616 | planned |
-| epoch1_n1 | - | 1 x 4 | 128 | 12,308 | planned (first) |
-| epoch1_n2 | - | 2 x 4 | 256 | 6,154 | planned |
-| epoch1_n4 | - | 4 x 4 | 512 | 3,077 | planned |
+| epoch50_g1 | - | 1 x 1 | 32 | 49,232 | planned |
+| epoch50_g2 | - | 1 x 2 | 64 | 24,616 | planned |
+| epoch50_n1 | - | 1 x 4 | 128 | 12,308 | planned |
+| epoch50_n2 | - | 2 x 4 | 256 | 6,154 | planned (short test leg first) |
+| epoch50_n4 | - | 4 x 4 | 512 | 3,077 | planned |
 | [test1g_job1384676](experiments/test1g_job1384676/) | 1384676 | 1 x 1 | 32 | 63 (2,000 str.) | COMPLETED 2026-12-16, pipeline test (Adam) |
 
-| Run | Epoch time | Structures/s | Speedup | Efficiency | Valid E MAE (eV/atom) | Valid F MAE (eV/Å) | Valid S MAE (kbar) |
+| Run | Time / epoch (median) | Structures/s | Speedup | Efficiency | Valid E MAE (eV/atom) | Valid F MAE (eV/Å) | Valid S MAE (kbar) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | test1g_job1384676 | 5.2 s | 385 | - | - | 0.006296 | 0.023788 | 1.433 |
 
-## Training settings (all epoch1 runs)
+## Training settings (all epoch50 runs)
 
 - Optimizer `muon` (sevenn/train/muon.py): Muon on the e3nn linear and radial weight matrices
-  (985,600 parameters), auxiliary Adam on the rest (185,544). Scheduler `onecyclelr`, stepped every batch:
-  `max_lr` [0.001 Muon, 0.0001 Adam], `pct_start` 0.01, cosine, `div_factor` 25, `final_div_factor` 4.
-- Huber loss (δ 0.01), force weight 1, stress weight 0.01; validation and checkpoint every 10 % of the epoch.
+  (985,600 parameters), auxiliary Adam on the rest (185,544). Scheduler `onecyclelr` over the 50 epochs, stepped every
+  batch: `max_lr` [0.001 Muon, 0.0001 Adam], `pct_start` 0.01 (warm-up 0.5 epoch), cosine, `div_factor` 25,
+  `final_div_factor` 4.
+- Huber loss (δ 0.01), force weight 1, stress weight 0.01; validation and checkpoint every 0.5 epoch.
 - LunaTP kernels (`use_lunatp: true`), DDP with one task per GPU; multi-node runs use NCCL over Slingshot
   (aws-ofi-nccl, `NCCL_PROTO=^LL128`).
 
 ## Layout
 
 - [configs/](configs/): `g1`, `g2`, `n1`, `n2`, `n4` inputs and [how to run them](configs/README.md).
-- [experiments/](experiments/): one folder per run with the inputs used, `lc.csv`, `log.sevenn`,
+- [experiments/](experiments/): one folder per run with the inputs used, `lc*.csv` (one per leg), `log.sevenn`,
   `stdout.<job>.log`, `stderr.<job>.log`, `gpu.log`, `precompile.log`, `sacct.txt`, and only the final
   (`checkpoint_<epoch>.pth`) and best checkpoint.
 - [analysis/plot_runs.py](analysis/plot_runs.py): redraws the figures and `scaling_summary.csv`.
@@ -56,10 +57,10 @@ runs, time is.
 
 ```bash
 cd /home01/e1448a25/workdir/omni2/omni_train_test
-tools/add_run.sh /scratch/e1448a25/omni2/train_test/n1 epoch1_n1
+tools/add_run.sh /scratch/e1448a25/omni2/train_test/n1 epoch50_n1
 /appsdata/e1448a25/omni2/env/venv/bin/python analysis/plot_runs.py
 # fill the rows above, then
-git add -A && git commit -m "Add epoch1_n1 (job <id>)" && git push
+git add -A && git commit -m "Add epoch50_n1 (job <id>)" && git push
 ```
 
 Training data is not in this repository; `dataset.py` reads it in place under

@@ -12,7 +12,8 @@ repo=$(cd "$(dirname "$0")/.." && pwd)
 dst=$repo/experiments/$name
 mkdir -p "$dst"
 cd "$src"
-for f in input.yaml input_continue.yaml job.sh dataset.py lc.csv log.sevenn gpu.log precompile.log \
+# lc.csv, then lc0.csv, lc1.csv ... from resumed legs (sevenn unique_filepath); log.sevenn is appended by every leg
+for f in input.yaml input_continue.yaml job.sh dataset.py lc*.csv log*.sevenn gpu.log precompile.log \
          checkpoint_best.pth; do
   [ -f "$f" ] && cp -p "$f" "$dst/"
 done

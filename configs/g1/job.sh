@@ -5,10 +5,10 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --gres=gpu:1
-#SBATCH --time=06:00:00
+#SBATCH --time=1-00:00:00
 #SBATCH -o slurm.%j.out
 #SBATCH -e slurm.%j.err
-# train_test g1: SevenNet-l3i5 fine-tune, 1-epoch scaling run on 1 node(s) x 1 GH200 (configs/train_test, see README.md).
+# train_test g1: SevenNet-l3i5 fine-tune, 50-epoch scaling run on 1 node(s) x 1 GH200 (configs/train_test, see README.md).
 # omni2 copy of SevenNet_dev/train/omni/job.sh (account e1448a25). Changes from the repo script:
 # - partition normal; no #SBATCH --cpus-per-task (local.md); srun keeps --cpus-per-task
 # - set-env.sh by absolute path, with VENV / UV_CACHE_DIR of omni2
@@ -16,8 +16,8 @@
 # One leg of --time (longer runs continue from the newest checkpoint), one task per GPU. data.batch_size is per GPU.
 # No resubmission here: legs are chained at submission with --dependency=afterok. A leg stopped by TRAIN_WALL
 # exits 0 and the next one continues from the newest checkpoint. Any failure exits non-zero and stops the chain.
-TRAIN_WALL=${TRAIN_WALL:-340m}   # --time 06:00:00 minus 20 min (GNU timeout needs a single unit)
-NEPOCH=1                          # finished when checkpoint_${NEPOCH}.pth exists
+TRAIN_WALL=${TRAIN_WALL:-1400m}   # 23h20m (GNU timeout needs a single unit)
+NEPOCH=50                         # finished when checkpoint_${NEPOCH}.pth exists
 CPT=${CPT:-72}                    # cpus per task: 72 = one GH200 NUMA node (4 tasks per node, or a 1 GPU job)
 export VENV=/appsdata/e1448a25/omni2/env/venv
 export UV_CACHE_DIR=/scratch/e1448a25/.uv-cache

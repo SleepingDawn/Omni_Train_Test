@@ -25,8 +25,9 @@ slack() {  # $1 = text
 }
 
 lc_tail() {  # last learning-curve row, valid MAEs
-  [ -f "$RUN/lc.csv" ] || { echo "(no lc.csv)"; return; }
-  "$PY" -I - "$RUN/lc.csv" <<'PY'
+  local lc; lc=$(ls -t "$RUN"/lc*.csv 2>/dev/null | head -1)   # newest leg's learning curve
+  [ -n "$lc" ] || { echo "(no lc.csv)"; return; }
+  "$PY" -I - "$lc" <<'PY'
 import csv, sys
 rows = list(csv.DictReader(open(sys.argv[1])))
 if not rows:

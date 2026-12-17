@@ -2,7 +2,7 @@
 # Model section = the checkpoint's config (same as sevenn/presets/sevennet-l3i5.yaml) + LunaTP.
 # shift, scale, conv_denominator and chemical species are taken from the checkpoint (processing_continue_v2).
 # scaling run g2: 1 node(s) x 2 GH200 = 2 GPU, weak scaling at 32 structures per GPU
-# (global batch 64); MPtrj (dataset.py), 50 epochs, validation + checkpoint every 0.5 epoch.
+# (global batch 64); MPtrj (dataset.py), 20 epochs, validation + checkpoint every 0.5 epoch.
 # Same optimizer settings for every GPU count: the number of steps differs, so accuracy at
 # a given epoch is not directly comparable between runs; time per epoch is.
 model:
@@ -32,10 +32,10 @@ train:
   random_seed: 1
   train_shuffle: true
   is_train_stress: true
-  epoch: 50
+  epoch: 20
   train_by_batch: true
   use_modality: false
-  per_epoch: 0.5   # validation + checkpoint twice per epoch (~100 checkpoints of 14 MB)
+  per_epoch: 0.5   # validation + checkpoint twice per epoch (~40 checkpoints of 14 MB)
   loss: Huber          # l3i5's own loss
   loss_param: {delta: 0.01}
   force_loss_weight: 1.0
@@ -47,8 +47,8 @@ train:
   scheduler: onecyclelr   # always stepped every batch (processing_by_batch.py)
   scheduler_param:
     max_lr: [0.001, 0.0001]   # fine-tune: muon 1/5 of the repo omni stage (0.005), adam 1/100 of l3i5's start lr
-    epochs: 50                # total_steps = 50 epochs of this run (depends on the GPU count)
-    pct_start: 0.01
+    epochs: 20                # total_steps = 20 epochs of this run (depends on the GPU count)
+    pct_start: 0.01           # warm-up 0.2 epoch
     anneal_strategy: cos
     cycle_momentum: false
     div_factor: 25.0

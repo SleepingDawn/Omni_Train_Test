@@ -32,11 +32,11 @@ EXP = HERE.parent / "experiments"
 # Okabe-Ito colours, white-filled markers; one entry per run folder in experiments/.
 # main=False: plotted only when no main run exists (the 1 GPU pipeline test).
 RUNS = {
-    "epoch50_g1": {"label": "1 GPU", "nodes": 1, "color": "#6f6f6f", "marker": "o", "main": True},
-    "epoch50_g2": {"label": "2 GPU", "nodes": 1, "color": "#E69F00", "marker": "^", "main": True},
-    "epoch50_n1": {"label": "4 GPU (1 node)", "nodes": 1, "color": "#0072B2", "marker": "s", "main": True},
-    "epoch50_n2": {"label": "8 GPU (2 nodes)", "nodes": 2, "color": "#009E73", "marker": "D", "main": True},
-    "epoch50_n4": {"label": "16 GPU (4 nodes)", "nodes": 4, "color": "#D55E00", "marker": "v", "main": True},
+    "epoch20_g1": {"label": "1 GPU", "nodes": 1, "color": "#6f6f6f", "marker": "o", "main": True},
+    "epoch20_g2": {"label": "2 GPU", "nodes": 1, "color": "#E69F00", "marker": "^", "main": True},
+    "epoch20_n1": {"label": "4 GPU (1 node)", "nodes": 1, "color": "#0072B2", "marker": "s", "main": True},
+    "epoch20_n2": {"label": "8 GPU (2 nodes)", "nodes": 2, "color": "#009E73", "marker": "D", "main": True},
+    "epoch20_n4": {"label": "16 GPU (4 nodes)", "nodes": 4, "color": "#D55E00", "marker": "v", "main": True},
     "test1g_job1384676": {"label": "1 GPU test (2,000 str.)", "nodes": 1, "color": "#6f6f6f", "marker": "o",
                           "main": False},
 }

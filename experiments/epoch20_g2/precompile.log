@@ -1,0 +1,2 @@
+LunaTP: building kernels in 48 processes (once per model; SEVENNET_LUNATP_PRECOMPILE_WORKERS=0 disables)
+LunaTP kernels ready in 30.8 s

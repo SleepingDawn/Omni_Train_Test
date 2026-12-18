@@ -1,0 +1,142 @@
+leg start Thu Dec 17 01:07:59 PM KST 2026 job 1405887 on node0108
+node0108 rank 0 ulimit-n 131072 NCCL_NET= NCCL_PROTO=^LL128 plugin=none
+Init dataset from /scratch/e1448a25/omni2/train_test/g1/dataset.py
+[train_test] mptrj 1580394 structures; train 1575394 (first), valid 5000 (last)
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+valid validset
+node0108:3767903:3767903 [0] NCCL INFO cudaDriverVersion 13000
+node0108:3767903:3767903 [0] NCCL INFO NCCL version 2.27.5+cuda12.9
+node0108:3767903:3768057 [0] NCCL INFO NET/Plugin: Could not find: none libnccl-net-none.so. 
+node0108:3767903:3768057 [0] NCCL INFO NET/IB : No device found.
+node0108:3767903:3768057 [0] NCCL INFO NET/IB : Using [RO]; OOB hsn0:10.169.4.211<0>
+node0108:3767903:3768057 [0] NCCL INFO NET/Socket : Using [0]hsn0:10.169.4.211<0> [1]hsn1:10.169.4.210<0> [2]hsn2:10.169.4.207<0> [3]hsn3:10.169.4.209<0> [4]bond0:10.161.16.75<0>
+node0108:3767903:3768057 [0] NCCL INFO Initialized NET plugin Socket
+node0108:3767903:3768057 [0] NCCL INFO Assigned NET plugin Socket to comm
+node0108:3767903:3768057 [0] NCCL INFO Using network Socket
+node0108:3767903:3768057 [0] NCCL INFO ncclCommInitRankConfig comm 0xaaab05bdcb50 rank 0 nranks 1 cudaDev 0 nvmlDev 0 busId 2901000 commId 0x516e0776e3fc8da6 - Init START
+
+[2026-12-17 13:08:21] node0108:3767903:3768057 [0] ras/client_support.cc:160 NCCL WARN Call to bind failed: Address already in use
+node0108:3767903:3768057 [0] NCCL INFO RAS failed to establish a client listening socket at localhost:28028
+node0108:3767903:3768057 [0] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 0 'hsn0'
+node0108:3767903:3768057 [0] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 1 'hsn1'
+node0108:3767903:3768057 [0] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 2 'hsn2'
+node0108:3767903:3768057 [0] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 3 'hsn3'
+node0108:3767903:3768057 [0] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 4 'bond0'
+node0108:3767903:3768057 [0] NCCL INFO Setting affinity for GPU 0 to 144-215
+node0108:3767903:3768057 [0] NCCL INFO comm 0xaaab05bdcb50 rank 0 nRanks 1 nNodes 1 localRanks 1 localRank 0 MNNVL 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 00/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 01/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 02/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 03/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 04/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 05/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 06/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 07/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 08/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 09/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 10/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 11/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 12/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 13/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 14/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 15/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 16/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 17/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 18/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 19/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 20/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 21/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 22/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 23/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 24/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 25/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 26/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 27/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 28/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 29/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 30/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 31/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 32/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 33/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 34/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 35/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 36/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 37/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 38/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 39/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 40/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 41/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 42/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 43/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 44/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 45/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 46/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 47/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 48/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 49/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 50/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 51/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 52/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 53/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 54/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 55/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 56/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 57/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 58/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 59/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 60/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 61/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 62/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Channel 63/64 : 0
+node0108:3767903:3768057 [0] NCCL INFO Trees [0] -1/-1/-1->0->-1 [1] -1/-1/-1->0->-1 [2] -1/-1/-1->0->-1 [3] -1/-1/-1->0->-1 [4] -1/-1/-1->0->-1 [5] -1/-1/-1->0->-1 [6] -1/-1/-1->0->-1 [7] -1/-1/-1->0->-1 [8] -1/-1/-1->0->-1 [9] -1/-1/-1->0->-1 [10] -1/-1/-1->0->-1 [11] -1/-1/-1->0->-1 [12] -1/-1/-1->0->-1 [13] -1/-1/-1->0->-1 [14] -1/-1/-1->0->-1 [15] -1/-1/-1->0->-1 [16] -1/-1/-1->0->-1 [17] -1/-1/-1->0->-1 [18] -1/-1/-1->0->-1 [19] -1/-1/-1->0->-1 [20] -1/-1/-1->0->-1 [21] -1/-1/-1->0->-1 [22] -1/-1/-1->0->-1 [23] -1/-1/-1->0->-1 [24] -1/-1/-1->0->-1 [25] -1/-1/-1->0->-1 [26] -1/-1/-1->0->-1 [27] -1/-1/-1->0->-1 [28] -1/-1/-1->0->-1 [29] -1/-1/-1->0->-1 [30] -1/-1/-1->0->-1 [31] -1/-1/-1->0->-1 [32] -1/-1/-1->0->-1 [33] -1/-1/-1->0->-1 [34] -1/-1/-1->0->-1 [35] -1/-1/-1->0->-1 [36] -1/-1/-1->0->-1 [37] -1/-1/-1->0->-1 [38] -1/-1/-1->0->-1 [39] -1/-1/-1->0->-1 [40] -1/-1/-1->0->-1 [41] -1/-1/-1->0->-1 [42] -1/-1/-1->0->-1 [43] -1/-1/-1->0->-1 [44] -1/-1/-1->0->-1 [45] -1/-1/-1->0->-1 [46] -1/-1/-1->0->-1 [
+node0108:3767903:3768057 [0] NCCL INFO P2P Chunksize set to 524288
+node0108:3767903:3768057 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+node0108:3767903:3768057 [0] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0
+node0108:3767903:3768060 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 152
+node0108:3767903:3768059 [0] NCCL INFO [Proxy Service] Device 0 CPU core 151
+node0108:3767903:3768057 [0] NCCL INFO 64 coll channels, 64 collnet channels, 0 nvls channels, 64 p2p channels, 64 p2p channels per peer
+node0108:3767903:3768057 [0] NCCL INFO CC Off, workFifoBytes 1048576
+node0108:3767903:3768057 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+node0108:3767903:3768057 [0] NCCL INFO ncclCommInitRankConfig comm 0xaaab05bdcb50 rank 0 nranks 1 cudaDev 0 nvmlDev 0 busId 2901000 commId 0x516e0776e3fc8da6 - Init COMPLETE
+node0108:3767903:3768057 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 1 total 0.22 (kernels 0.08, alloc 0.02, bootstrap 0.09, allgathers 0.00, topo 0.01, graphs 0.00, connections 0.02, rest 0.00)
+node0108:3767903:443226 [0] NCCL INFO comm 0xaaab05bdcb50 rank 0 nranks 1 cudaDev 0 busId 2901000 - Abort COMPLETE
+leg end Fri Dec 18 06:43:30 AM KST 2026 rc=0
+run finished

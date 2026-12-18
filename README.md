@@ -8,8 +8,8 @@ analysis of how training can be accelerated on this hardware (GH200 nodes, 4 GPU
 
 ![Validation MAE and learning rate versus epoch](analysis/training_validation_vs_epoch.png)
 
-**Runs in progress:** [snapshot](analysis/progress/SNAPSHOT.md) of the live run folders
-(`python analysis/plot_runs.py --src /scratch/e1448a25/omni2/train_test`, written to `analysis/progress/`).
+All five epoch20 runs finished (last one 2026-12-18). Last [snapshot](analysis/progress/SNAPSHOT.md) of the
+run folders (`python analysis/plot_runs.py --src /scratch/e1448a25/omni2/train_test`, written to `analysis/progress/`).
 
 [Validation MAE versus structures seen](analysis/training_validation_vs_frames.png),
 [scaling](analysis/scaling.png) ([numbers](analysis/scaling_summary.csv)) and
@@ -24,8 +24,8 @@ runs, time per epoch is. Runs longer than 23 h 20 min stop themselves and contin
 
 | Run | Slurm job(s) | Nodes x GPU | Global batch | Steps / epoch | Status |
 |---|---|---|---:|---:|---|
-| epoch20_g1 | 1405887 | 1 x 1 | 32 | 49,232 | submitted 2026-12-17 |
-| epoch20_g2 | 1405888 | 1 x 2 | 64 | 24,616 | submitted 2026-12-17 |
+| [epoch20_g1](experiments/epoch20_g1/) | 1405887 | 1 x 1 | 32 | 49,232 | COMPLETED 2026-12-18 (Slurm 17:35:35) |
+| [epoch20_g2](experiments/epoch20_g2/) | 1405888 | 1 x 2 | 64 | 24,616 | COMPLETED 2026-12-17 (Slurm 10:03:09) |
 | [epoch20_n1](experiments/epoch20_n1/) | 1405889 | 1 x 4 | 128 | 12,308 | COMPLETED 2026-12-17 (Slurm 04:19:14) |
 | [epoch20_n2](experiments/epoch20_n2/) | 1405346 (test leg, 3.5 epochs), 1405890 | 2 x 4 | 256 | 6,154 | COMPLETED 2026-12-17 (Slurm 00:26:26 + 01:49:15) |
 | [epoch20_n4](experiments/epoch20_n4/) | 1405891 | 4 x 4 | 512 | 3,077 | COMPLETED 2026-12-17 (Slurm 01:09:53) |
@@ -33,15 +33,22 @@ runs, time per epoch is. Runs longer than 23 h 20 min stop themselves and contin
 
 | Run | Time / epoch (median) | Structures/s | Speedup | Efficiency | Valid E MAE (eV/atom) | Valid F MAE (eV/Å) | Valid S MAE (kbar) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| epoch20_n1 | 12 min 56 s | 2,029 | 4.03* | 101 %* | 0.007980 | 0.028044 | 2.213 |
-| epoch20_n2 | 6 min 35 s | 3,988 | 7.91* | 99 %* | 0.007910 | 0.027776 | 2.189 |
-| epoch20_n4 | 3 min 28 s | 7,589 | 15.1* | 94 %* | 0.007858 | 0.027595 | 2.172 |
+| epoch20_g1 | 52 min 54 s | 496 | 1 | 100 % | 0.008173 | 0.028817 | 2.276 |
+| epoch20_g2 | 29 min 39 s | 886 | 1.78 | 89 % | 0.008079 | 0.028408 | 2.240 |
+| epoch20_n1 | 12 min 56 s | 2,029 | 4.09 | 102 % | 0.007980 | 0.028044 | 2.213 |
+| epoch20_n2 | 6 min 35 s | 3,988 | 8.04 | 100 % | 0.007910 | 0.027776 | 2.189 |
+| epoch20_n4 | 3 min 28 s | 7,589 | 15.3 | 96 % | 0.007858 | 0.027595 | 2.172 |
 | test1g_job1384676 | 5.2 s | 385 | - | - | 0.006296 | 0.023788 | 1.433 |
 
-Valid MAE = last row of each learning curve (epoch 20). \*Speedup and efficiency against the median epoch of the
-1 GPU run so far (5 epochs, 52 min 06 s; g1 shares its node, no --exclusive); final values when epoch20_g1 completes. epoch20_n4's best validation was its first record
-(epoch 0.5: 0.007727 / 0.026890 / 2.143): with `max_lr` 0.001 for Muon the validation error rose during the
-high-lr phase and did not come back by epoch 20 (see the learning curves).
+Valid MAE = last row of each learning curve (epoch 20). Speedup and efficiency against the median epoch of
+epoch20_g1; g1 and g2 ran without --exclusive and shared their nodes.
+
+Accuracy: in every run the best force and stress validation is the first record (epoch 0.5; e.g. epoch20_n4
+0.007727 / 0.026890 / 2.143). With `max_lr` 0.001 for Muon the validation error rose during the high-lr phase and
+did not come back by epoch 20. Over the last two epochs (lr 3.5e-5 to 1e-5) the validation MAE changed by less than
+0.5 % (energy) and 0.1 % (force, stress): the flat end comes from the annealed learning rate. Runs with a larger
+global batch (fewer, less noisy steps at the same `max_lr`) stay closer to their start. The validation error of the
+pretrained l3i5 itself on this validation set (epoch 0) was not measured.
 
 ## Training settings (all epoch20 runs)
 

@@ -1,0 +1,3 @@
+GOAL: fine-tune SevenNet-l3i5 on MPtrj for 20 epochs on 1 GPU (Muon + OneCycleLR, 32 per GPU); output g1/lc*.csv, log.sevenn, checkpoint_20.pth
+PURPOSE: 1-GPU baseline of time per epoch for the GPU/node scaling
+SUBMITTED: 2026-12-17 13:07 from /scratch/e1448a25/omni2/train_test/g1: sbatch job.sh (recorded afterwards on 2026-12-17 13:11)
